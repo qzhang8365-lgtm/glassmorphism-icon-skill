@@ -14,8 +14,8 @@
 
 - [x] 结构草案（见 `docs/结构草案.md`）：三层参数表、文件结构、视觉检查清单、修正循环
 - [x] 已定：描边定死 6.4px、新图案 24 网格、复杂度上限由现有 30 个图案反推
-- [ ] SKILL.md 路由表 + references 全文（glyph-spec 独立规范优先）
-- [ ] render / audit 脚本与渲染选型实测
+- [x] references：glyph-spec 独立规范、layers 三层参数、visual-check 视觉检查（decide/palettes/export 待补）
+- [x] render 脚本（resvg 渲染，禁用忽略滤镜的渲染器）；audit 待补
 - [ ] 宿主确定（Muse / Codex / 通用）
 
 ## 说明
