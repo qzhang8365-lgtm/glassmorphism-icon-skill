@@ -5,11 +5,11 @@ description: 生成磨砂玻璃风格图标（三层：彩色偏移后层 + 毛�
 
 # 磨砂玻璃 Icon
 
-> v0.1 骨架，完整规则见 docs/结构草案.md，references 逐个补齐中。
+> v0.2：references 已补齐（decide/layers/glyph-spec/palettes/visual-check/export），scripts/render.py 生成、scripts/audit.py 审计。
 
 ## 入口决策
 
-先定四件事再动手：用途与实际显示尺寸、单个还是成套、图案来源（内置 30 个 > 用户上传 SVG/透明 PNG > 按 glyph-spec 新画）、配色语义。成套图标先定全套基线（direction / backDistance / 描边 / 缩放），后续只许图案位置个体微调。
+先定四件事再动手：用途与实际显示尺寸、单个还是成套、图案来源（内置 30 个 > 用户上传 SVG/透明 PNG > 按 glyph-spec 新画）、配色语义。成套图标先定全套基线（偏移向量 / 描边 / 缩放），后续只许图案位置个体微调。
 
 ## 路由表（按任务只读一个 reference）
 
