@@ -22,7 +22,8 @@ PALETTES = {
 STROKE = 6.4
 # 形状视觉中心修正（玻璃板 bbox 内的 cy 比例），来自工具 defaultGlyphCenter
 CENTER_Y = {'bubble': 0.433, 'bookmarkFigma': 0.44, 'gem': 0.40,
-            'assetUser': 0.70, 'assetLocation': 0.43}
+            'assetUser': 0.70, 'assetLocation': 0.43,
+            'folder': 0.56, 'assetHome': 0.60, 'assetStar': 0.56}
 # 特殊形状默认后层偏移距离
 DEFAULT_OFFSET = {'lock': [0, 0], 'gem': [0, 0], 'computer': [0, 0]}
 
@@ -34,15 +35,15 @@ def build(p):
     dx, dy = p.get('offset', DEFAULT_OFFSET.get(p.get('shape', 'square'), [8, 8]))
     tx = 56 - (min(x, x + dx) + max(x + w, x + dx + w)) / 2
     ty = 56 - (min(y, y + dy) + max(y + h, y + dy + h)) / 2
-    cx = x + w / 2 + p.get('glyph_x', 0)
-    cy = y + h * CENTER_Y.get(p.get('shape', ''), 0.5) + p.get('glyph_y', 0)
+    cx, cy = shape.get('center', [x + w / 2, y + h * CENTER_Y.get(p.get('shape', ''), 0.5)])
+    cx += p.get('glyph_x', 0); cy += p.get('glyph_y', 0)
     glyph = ''
     if p.get('glyph'):
         g = GLYPHS[p['glyph']]
         bx, by, bx2, by2 = g['bbox']
         bw, bh = max(bx2 - bx, 1), max(by2 - by, 1)
         safe_w, safe_h = shape.get('safe_box', [0.52 * w, 0.52 * h])
-        scale = min(0.52 * w / bw, 0.52 * h / bh, safe_w / bw, safe_h / bh) * p.get('glyph_scale', 100) / 100
+        scale = min(0.52 * w / bw, 0.52 * h / bh, (safe_w - STROKE) / bw, (safe_h - STROKE) / bh) * p.get('glyph_scale', 100) / 100
         solid = g['type'] == 'solid'
         glyph = (f'<g transform="translate({cx:.2f} {cy:.2f}) scale({scale:.4f}) '
                  f'translate({-(bx + bw / 2):.2f} {-(by + bh / 2):.2f})" '
@@ -52,7 +53,7 @@ def build(p):
     elif p.get('glyph_path'):
         bx, by, bw, bh = p['glyph_box']
         safe_w, safe_h = shape.get('safe_box', [0.52 * w, 0.52 * h])
-        scale = min(0.52 * w / bw, 0.52 * h / bh, safe_w / bw, safe_h / bh) * p.get('glyph_scale', 100) / 100
+        scale = min(0.52 * w / bw, 0.52 * h / bh, (safe_w - STROKE) / bw, (safe_h - STROKE) / bh) * p.get('glyph_scale', 100) / 100
         glyph = (f'<g transform="translate({cx:.2f} {cy:.2f}) scale({scale:.4f}) '
                  f'translate({-(bx + bw / 2)} {-(by + bh / 2)})" fill="none" stroke="white" '
                  f'stroke-width="{STROKE / scale:.3f}" stroke-linecap="round" stroke-linejoin="round">'
