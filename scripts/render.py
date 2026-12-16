@@ -33,8 +33,10 @@ def build(p):
     back_geo = shape.get('back_markup', geo)
     light, dark, back = PALETTES[p.get('palette', 'blue')]
     dx, dy = p.get('offset', DEFAULT_OFFSET.get(p.get('shape', 'square'), [8, 8]))
-    tx = 56 - (min(x, x + dx) + max(x + w, x + dx + w)) / 2
-    ty = 56 - (min(y, y + dy) + max(y + h, y + dy + h)) / 2
+    bdx, bdy = shape.get('back_offset', [0, 0]); dx, dy = dx + bdx, dy + bdy
+    ux, uy, uw, uh = shape.get('union_bbox', [x, y, w, h])
+    tx = 56 - (min(ux, ux + dx) + max(ux + uw, ux + dx + uw)) / 2
+    ty = 56 - (min(uy, uy + dy) + max(uy + uh, uy + dy + uh)) / 2 + shape.get('shape_dy', 0)
     cx, cy = shape.get('center', [x + w / 2, y + h * CENTER_Y.get(p.get('shape', ''), 0.5)])
     ss0 = shape.get('shape_scale', 1)
     cx, cy = 52 + (cx - 52) * ss0, 52 + (cy - 52) * ss0

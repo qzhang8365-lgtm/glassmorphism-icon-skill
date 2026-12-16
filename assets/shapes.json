@@ -106,7 +106,7 @@
    51.8,
    51.8
   ],
-  "shape_scale": 1.12
+  "shape_scale": 1.05
  },
  "gem": {
   "name": "钻石",
@@ -125,6 +125,10 @@
   "center": [
    51.8,
    42.9
+  ],
+  "back_offset": [
+   -8,
+   4
   ]
  },
  "lock": {
@@ -145,7 +149,14 @@
    52.0,
    68.0
   ],
-  "shape_scale": 1.12
+  "shape_scale": 1.02,
+  "shape_dy": 0,
+  "union_bbox": [
+   11,
+   6,
+   82,
+   92
+  ]
  },
  "shield": {
   "name": "盾牌",
@@ -182,7 +193,7 @@
    52,
    58
   ],
-  "shape_scale": 1.102
+  "shape_scale": 1.05
  },
  "file": {
   "name": "文件",
@@ -238,7 +249,7 @@
    51.7,
    46.9
   ],
-  "shape_scale": 1.069
+  "shape_scale": 1.05
  },
  "computer": {
   "name": "电脑",
@@ -258,7 +269,14 @@
    51.7,
    52.0
   ],
-  "shape_scale": 1.12
+  "shape_scale": 1.08,
+  "shape_dy": 0,
+  "union_bbox": [
+   10,
+   22,
+   84,
+   75
+  ]
  },
  "bookmarkFigma": {
   "name": "书签",
@@ -385,7 +403,7 @@
    51.8,
    55.9
   ],
-  "shape_scale": 1.12
+  "shape_scale": 1.0
  },
  "assetTriangle": {
   "name": "三角形",
@@ -422,7 +440,7 @@
    51.8,
    51.8
   ],
-  "shape_scale": 1.12
+  "shape_scale": 1.05
  },
  "assetUser": {
   "name": "人物",
