@@ -81,16 +81,24 @@ def audit(g):
         else:
             add("PASS", f"包围盒在活区内 x[{min(xs)},{max(xs)}] y[{min(ys)},{max(ys)}]")
 
-    # 平行线间距：收集水平/垂直线段的中心线坐标
+    # 平行线间距：只查同层并列线（长度相近、投影重叠过半），框线与框内短线不算
     for axis, label in ((1, "水平线"), (0, "垂直线")):
-        coords = set()
+        segs = []
         for it in strokes:
             pts, *_ = parse(it["d"])
             for a, b in zip(pts, pts[1:]):
                 if a[axis] == b[axis] and a[1 - axis] != b[1 - axis]:
-                    coords.add(a[axis])
-        s = sorted(coords)
-        gaps = [round(b - a, 2) for a, b in zip(s, s[1:]) if b - a > 0]
+                    lo, hi = sorted((a[1 - axis], b[1 - axis]))
+                    segs.append((a[axis], lo, hi))
+        gaps = []
+        for i in range(len(segs)):
+            for j in range(i + 1, len(segs)):
+                c1, lo1, hi1 = segs[i]; c2, lo2, hi2 = segs[j]
+                if c1 == c2: continue
+                len1, len2 = hi1 - lo1, hi2 - lo2
+                overlap = min(hi1, hi2) - max(lo1, lo2)
+                if overlap > 0.5 * min(len1, len2) and max(len1, len2) < 1.5 * min(len1, len2):
+                    gaps.append(round(abs(c2 - c1), 2))
         if gaps and min(gaps) < 8.4:
             add("FLAG", f"{label}中心距最小 {min(gaps)} <8.4 单位：小尺寸可能糊，须过 28px 辨识")
         elif gaps:
