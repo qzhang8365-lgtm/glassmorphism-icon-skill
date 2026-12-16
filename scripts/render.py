@@ -36,13 +36,16 @@ def build(p):
     tx = 56 - (min(x, x + dx) + max(x + w, x + dx + w)) / 2
     ty = 56 - (min(y, y + dy) + max(y + h, y + dy + h)) / 2
     cx, cy = shape.get('center', [x + w / 2, y + h * CENTER_Y.get(p.get('shape', ''), 0.5)])
+    ss0 = shape.get('shape_scale', 1)
+    cx, cy = 52 + (cx - 52) * ss0, 52 + (cy - 52) * ss0
     cx += p.get('glyph_x', 0); cy += p.get('glyph_y', 0)
     glyph = ''
     if p.get('glyph'):
         g = GLYPHS[p['glyph']]
         bx, by, bx2, by2 = g['bbox']
         bw, bh = max(bx2 - bx, 1), max(by2 - by, 1)
-        safe_w, safe_h = shape.get('safe_box', [0.52 * w, 0.52 * h])
+        ss = shape.get('shape_scale', 1)
+        safe_w, safe_h = [v * ss for v in shape.get('safe_box', [0.52 * w, 0.52 * h])]
         scale = min(0.52 * w / bw, 0.52 * h / bh, (safe_w - STROKE) / bw, (safe_h - STROKE) / bh) * p.get('glyph_scale', 100) / 100
         solid = g['type'] == 'solid'
         glyph = (f'<g transform="translate({cx:.2f} {cy:.2f}) scale({scale:.4f}) '
@@ -52,7 +55,8 @@ def build(p):
                  f'{g["markup"]}</g>')
     elif p.get('glyph_path'):
         bx, by, bw, bh = p['glyph_box']
-        safe_w, safe_h = shape.get('safe_box', [0.52 * w, 0.52 * h])
+        ss = shape.get('shape_scale', 1)
+        safe_w, safe_h = [v * ss for v in shape.get('safe_box', [0.52 * w, 0.52 * h])]
         scale = min(0.52 * w / bw, 0.52 * h / bh, (safe_w - STROKE) / bw, (safe_h - STROKE) / bh) * p.get('glyph_scale', 100) / 100
         glyph = (f'<g transform="translate({cx:.2f} {cy:.2f}) scale({scale:.4f}) '
                  f'translate({-(bx + bw / 2)} {-(by + bh / 2)})" fill="none" stroke="white" '
@@ -64,10 +68,10 @@ def build(p):
 <clipPath id="clip">{geo}</clipPath>
 <mask id="mask" maskUnits="userSpaceOnUse" x="-50" y="-50" width="212" height="212" style="mask-type:luminance"><rect x="-50" y="-50" width="212" height="212" fill="white"/><g fill="black">{geo}</g></mask>
 <filter id="blur" filterUnits="userSpaceOnUse" x="-50" y="-50" width="212" height="212" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="11"/></filter></defs>
-<g transform="translate({tx:.2f} {ty:.2f})"><g mask="url(#mask)"><g transform="translate({dx} {dy})" fill="{back}">{back_geo}</g></g>
+<g transform="translate({tx:.2f} {ty:.2f})"><g transform="translate(52 52) scale({shape.get('shape_scale', 1)}) translate(-52 -52)"><g mask="url(#mask)"><g transform="translate({dx} {dy})" fill="{back}">{back_geo}</g></g>
 <g clip-path="url(#clip)"><g filter="url(#blur)"><g transform="translate({dx} {dy})" fill="{back}">{back_geo}</g></g>
 <rect width="112" height="112" fill="url(#glass)" opacity=".78"/><rect width="112" height="112" fill="url(#shine)"/></g>
-<g fill="none" stroke="white" stroke-width="1" stroke-opacity=".35" stroke-linejoin="round" stroke-linecap="round">{geo}</g>{glyph}</g></svg>'''
+<g fill="none" stroke="white" stroke-width="1" stroke-opacity=".35" stroke-linejoin="round" stroke-linecap="round">{geo}</g></g>{glyph}</g></svg>'''
 
 if __name__ == '__main__':
     params = json.load(open(sys.argv[1]))
