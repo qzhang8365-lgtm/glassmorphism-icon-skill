@@ -41,7 +41,8 @@ def build(p):
         g = GLYPHS[p['glyph']]
         bx, by, bx2, by2 = g['bbox']
         bw, bh = max(bx2 - bx, 1), max(by2 - by, 1)
-        scale = min(0.52 * w / bw, 0.52 * h / bh) * p.get('glyph_scale', 100) / 100
+        safe_w, safe_h = shape.get('safe_box', [0.52 * w, 0.52 * h])
+        scale = min(0.52 * w / bw, 0.52 * h / bh, safe_w / bw, safe_h / bh) * p.get('glyph_scale', 100) / 100
         solid = g['type'] == 'solid'
         glyph = (f'<g transform="translate({cx:.2f} {cy:.2f}) scale({scale:.4f}) '
                  f'translate({-(bx + bw / 2):.2f} {-(by + bh / 2):.2f})" '
@@ -50,7 +51,8 @@ def build(p):
                  f'{g["markup"]}</g>')
     elif p.get('glyph_path'):
         bx, by, bw, bh = p['glyph_box']
-        scale = min(0.52 * w / bw, 0.52 * h / bh) * p.get('glyph_scale', 100) / 100
+        safe_w, safe_h = shape.get('safe_box', [0.52 * w, 0.52 * h])
+        scale = min(0.52 * w / bw, 0.52 * h / bh, safe_w / bw, safe_h / bh) * p.get('glyph_scale', 100) / 100
         glyph = (f'<g transform="translate({cx:.2f} {cy:.2f}) scale({scale:.4f}) '
                  f'translate({-(bx + bw / 2)} {-(by + bh / 2)})" fill="none" stroke="white" '
                  f'stroke-width="{STROKE / scale:.3f}" stroke-linecap="round" stroke-linejoin="round">'
