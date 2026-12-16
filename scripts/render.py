@@ -12,9 +12,10 @@ glyph_path 在 20/24 网格坐标绘制；glyph_box=[x,y,w,h] 为其包围盒。
 import json, sys
 
 SHAPES = {
-    "square": ('<rect x="12.52" y="12.52" width="78.96" height="78.96" rx="7"/>', (10, 10, 84, 84)),
-    "wide":   ('<rect x="10" y="18" width="84" height="68" rx="7"/>', (10, 18, 84, 68)),
-    "tall":   ('<rect x="18" y="10" width="68" height="84" rx="7"/>', (18, 10, 68, 84)),
+    # 形状视觉等大：以圆形直径 90.72 为准，方形/长方形放大到同等视觉占比
+    "square": ('<rect x="10" y="10" width="84" height="84" rx="7"/>', (10, 10, 84, 84)),
+    "wide":   ('<rect x="6" y="15" width="92" height="74" rx="7"/>', (6, 15, 92, 74)),
+    "tall":   ('<rect x="15" y="6" width="74" height="92" rx="7"/>', (15, 6, 74, 92)),
     "circle": ('<circle cx="52" cy="52" r="45.36"/>', (10, 10, 84, 84)),
 }
 PALETTES = {
