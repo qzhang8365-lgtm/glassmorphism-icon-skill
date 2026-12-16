@@ -14,7 +14,7 @@ import json, sys
 SHAPES = {
     # 形状视觉等大：以圆形直径 90.72 为准，方形/长方形放大到同等视觉占比
     "square": ('<rect x="10" y="10" width="84" height="84" rx="7"/>', (10, 10, 84, 84)),
-    "wide":   ('<rect x="6" y="15" width="92" height="74" rx="7"/>', (6, 15, 92, 74)),
+    "wide":   ('<rect x="4" y="12" width="96" height="80" rx="7"/>', (4, 12, 96, 80)),
     "tall":   ('<rect x="15" y="6" width="74" height="92" rx="7"/>', (15, 6, 74, 92)),
     "circle": ('<circle cx="52" cy="52" r="45.36"/>', (10, 10, 84, 84)),
 }
