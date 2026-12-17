@@ -60,6 +60,22 @@ def inspect(p,im):
         elif 'thin_glyph' not in flags: flags.append('thin_glyph')
     return info
 
+def check_duplicates(entries,report):
+    # Compare geometry independently of palette. Different paths can still look alike.
+    groups={}
+    for p in entries:
+        if p.get('style','flat')!='flat':continue
+        key=tuple(build(p,layer=k) for k in ('front','rear','glyph'))
+        groups.setdefault(key,[]).append(p)
+    for rows in groups.values():
+        if len({str(p.get('label') or p['name']) for p in rows})<2:continue
+        for p in rows:
+            check=report[p['name']]['visual']
+            peers=[q['name'] for q in rows if q is not p]
+            if check['status']!='需返工':check['status']='需复核'
+            check['issues'].append('同批构图重复')
+            check['action']='与 '+', '.join(peers)+' 的轮廓和标记一致。若须区分业务，按 workflows/custom.md 补画对照。 '+check['action']
+
 def generate(params,dest,sizes=DEFAULT_SIZES,archive=False,compare_rear=False,review_only=False):
     check_dest(dest)
     entries=params if isinstance(params,list) else [params]
@@ -77,6 +93,11 @@ def generate(params,dest,sizes=DEFAULT_SIZES,archive=False,compare_rear=False,re
         path.write_bytes(data)
     report={}
     for i,(p,name,svg) in enumerate(zip(entries,names,svgs)):
+        if p.get('shape')=='custom':
+            for layer in ('front','rear'):
+                mask=bitmap(build(p,layer=layer),224).getchannel('A')
+                if mask.getextrema()[1]<128:
+                    raise ValueError(f'{name} 的 {layer} 轮廓无可见面积，请检查路径和镂空')
         ims={n:bitmap(svg,n) for n in (64,112,128,512)}
         report[name]=inspect(p,ims[112])
         check=examine(p)
@@ -140,6 +161,7 @@ def generate(params,dest,sizes=DEFAULT_SIZES,archive=False,compare_rear=False,re
             buf=io.BytesIO()
             sheet.save(buf,format='PNG')
             save(f'proof-{i//4+1:02d}.png',buf.getvalue())
+    check_duplicates(entries,report)
     for name,data in [('proof',report),('params',entries)]:
         save(name+'.json',json.dumps(data,ensure_ascii=False,indent=2).encode())
     save('review.html',report_page(entries,report).encode())

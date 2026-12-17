@@ -130,7 +130,7 @@ def measure(p):
             'outside':ImageChops.subtract(ink,front).getbbox() is not None,
             'tight':ImageChops.subtract(ink,inside).getbbox() is not None,
             'cut':x==0 or y==0 or r==112 or b==112}
-    if p.get('shape') in SPECIAL:
+    if p.get('shape') in SPECIAL or p.get('shape')=='custom':
         metrics['front_gap']=0 if metrics['outside'] else nearest_gap(build(p,layer='front'),svg)
     return metrics
 
@@ -339,7 +339,7 @@ def _screen(p, suggest=True):
     return result
 
 def examine(p,suggest=True):
-    if p.get('shape') in SPECIAL:
+    if p.get('shape') in SPECIAL or p.get('shape')=='custom':
         from choice import check_choice
         result=_geometry(p,False)
         final=check_choice(p,result,suggest)

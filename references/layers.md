@@ -7,6 +7,7 @@ JSON 使用下划线键名。使用 112×112 内部坐标系，四周透明。�
 |name / label|英文文件名（字母数字、连字符、下划线，最多 64 字符，同批唯一）和可选中文说明|
 |style|flat 默认使用扁平材质和校正构图。frost 保留早期立体材质和较大圆角。classic 复现 v0.2 原始构图、配色和图案|
 |shape|从 assets/shapes.json 选，默认 square。另有 [八个 flat 专用轮廓](../assets/special-shapes.json)，roomdoor 门、officeChair 办公椅、chatFolder 会话文件夹、ball 带底座的球体、accountCover 账户盖板、custodyBox 托管箱、applicationPocket 应用袋、studyCap 学位帽。flat 和 frost 优先使用 scripts/render.py 的 PARTS 覆盖|
+|custom|flat 自绘外轮廓用 [路径和锚点参数](../workflows/custom.md)，支持独立部件与错位叠放|
 |glyph|从 assets/glyphs.json 选，或 flat 和 frost 的 dot。省略时只画板|
 |palette|原工具预设名或 #RRGGBB。flat 摄影机缺省为 cameraBlue，显式指定 blue 则使用原工具冰蓝|
 |offset|可选 [dx,dy]，flat 各在 ±32 内，历史风格各在 ±16 内，向右或向下为正。覆盖当前后层位移，零偏移仍可能有异形背板。classic 的 gem 还会叠加素材内置偏移|

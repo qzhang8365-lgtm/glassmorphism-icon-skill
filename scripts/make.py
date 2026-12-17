@@ -33,7 +33,7 @@ def word_item(key,i):
     import re
     text=re.sub(r' *(?:平台|系统|应用|工具)$','',key)
     if re.search(r'[\u3400-\u9fff]',text):
-        raise ValueError(f'「{key}」需要先确定图标含义。请查 make.py --list。未命中的中文主题按 workflows/new-topic.md 选轮廓、写参数并运行 proof.py。要显示缩写时用 label 保留原题，wordmark 写完整英文，见 workflows/wordmark.md。')
+        raise ValueError(f'「{key}」需要先确定图标含义。请查 make.py --list。未命中的中文主题按 workflows/new-topic.md 选轮廓。现有素材不合适时按 workflows/custom.md 补画，再运行 proof.py。要显示缩写时用 label 保留原题，wordmark 写完整英文，见 workflows/wordmark.md。')
     validate(text)
     stem=re.sub('[^A-Za-z0-9_-]+','-',text).strip('-')[:44]
     return dict(shape='computer',wordmark=text,name=f'word-{i+1:02d}-{stem or "mark"}',label=key,style='flat',palette='blue')

@@ -46,11 +46,10 @@ def check_choice(p,result,suggest):
     from make import EXTENDED, INDEX
     from visual import examine
     m=result.get('metrics')
-    if not m or p.get('shape') not in SPECIAL or m['cut'] or m['outside']:return result
+    if not m or (p.get('shape') not in SPECIAL and p.get('shape')!='custom') or m['cut'] or m['outside']:return result
     base=next((a for a in EXTENDED if a['shape']==p['shape']),None)
     # Object details have a different anchor. Their own baseline checks still run.
-    if not base or (base.get('glyph') and base.get('glyph')==p.get('glyph')) or (
-        base.get('glyph_path') and base['glyph_path']==p.get('glyph_path')):return result
+    if base and any(base.get(k) and base[k]==p.get(k) for k in ('glyph','glyph_path')):return result
     test=positions(p,m)
     if test is None:return result
     m['placement']=test
@@ -68,7 +67,7 @@ def check_choice(p,result,suggest):
         result['action']='在平衡范围内未找到留白充足的位置。停止微调，比较更贴合前板的简洁标记。若当前符号是必需信息，保留符号并另选底板。'
         # The reference detail is an option only for the original subject.
         label=p.get('label')
-        if label and INDEX.get(label)!=base:return result
+        if not base or (label and INDEX.get(label)!=base):return result
         q={k:v for k,v in p.items() if not k.startswith('glyph')}
         q.update({k:v for k,v in base.items() if k.startswith('glyph')})
         change='换图案对照'

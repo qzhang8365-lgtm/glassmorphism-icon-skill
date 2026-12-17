@@ -8,6 +8,7 @@ import re
 from pathlib import Path
 from xml.sax.saxutils import quoteattr
 import _classic as classic
+import custom
 
 SHAPES, GLYPHS, PALETTES = classic.SHAPES, classic.GLYPHS, classic.PALETTES
 STROKE = classic.STROKE
@@ -56,6 +57,8 @@ def foreground(p, center, size, safe):
     key = p.get('glyph')
     cx,cy = center[0]+p.get('glyph_x',0), center[1]+p.get('glyph_y',0)
     factor = p.get('glyph_scale',100)/100
+    if p.get('shape')=='custom' and (key or p.get('glyph_path')) and min(*safe,.43*min(size))<=STROKE:
+        raise ValueError('自绘前板可用面积太小，请调整轮廓与图案')
     if key == 'ai' and p.get('shape') != 'assetCloud':
         # Keep letter spacing and counters when reducing the two-letter lockup.
         max_w = min(.59*size[0], safe[0])
@@ -182,10 +185,12 @@ def validate(p):
         if p.get('shape')!='computer' or p.get('style','flat')!='flat' or any(k.startswith('glyph') for k in p):
             raise ValueError('wordmark needs flat computer without any glyph fields')
     allowed = {'wordmark','layout','back_scale','back_angle','shape','glyph','glyph_path','glyph_box','glyph_solid','palette','offset','glyph_x','glyph_y','glyph_scale','style','name','label'}
+    if p.get('shape')=='custom':
+        allowed=allowed | custom.FIELDS
     if set(p)-allowed: raise ValueError('Unknown fields: '+str(sorted(set(p)-allowed)))
     if p.get('shape') in SPECIAL:
         if p.get('style','flat')!='flat': raise ValueError('Special shapes require flat')
-    elif p.get('shape','square') not in SHAPES: raise ValueError('Invalid shape')
+    elif p.get('shape')!='custom' and p.get('shape','square') not in SHAPES: raise ValueError('Invalid shape')
     if p.get('glyph') and p['glyph'] not in GLYPHS and not (p['glyph']=='dot' and p.get('style')!='classic'): raise ValueError('Invalid glyph')
     if p.get('style','flat') not in ('flat','frost','classic'): raise ValueError('Invalid style')
     def valid(v,lo,hi): return type(v) in (float,int) and lo<=v<=hi
@@ -215,6 +220,8 @@ def validate(p):
     if p.get('style')=='classic' and (p.get('glyph_solid') or p.get('palette','blue') not in PALETTES):
         raise ValueError('classic uses built-in palettes and stroked custom paths')
 
+    if p.get('shape')=='custom':return custom.geometry(p)
+
 # Match the source family at 112 units, leaving optical centres and boxes alone.
 FLAT_RADII = {'square':7, 'wide':7, 'tall':7, 'folder':7, 'file':7,
               'computer':6.5, 'lock':6, 'bubble':8.4}
@@ -238,12 +245,12 @@ def flat_corners(shape, front, back):
     return front, back
 
 def build(p, *, layer="all"):
-    validate(p)
+    spec=validate(p)
     if p.get('style')=='classic':
         if layer!='all': raise ValueError("Diagnostic layers require flat or frost")
         return classic.build(p)
     k = p.get('shape','square')
-    s = SPECIAL[k] if k in SPECIAL else SHAPES[k]
+    s = spec if k=='custom' else (SPECIAL[k] if k in SPECIAL else SHAPES[k])
     flat = p.get('style','flat') == 'flat'
     camera = k == 'wide' and p.get('glyph') == 'play'
     camera = camera and p.get('layout')!='wallet'
@@ -258,7 +265,10 @@ def build(p, *, layer="all"):
         light,mid=mix(base,WHITE,.85),mix(base,WHITE,.36)
     else: raise ValueError('Expected a palette name or #RRGGBB')
     layout=p.get('layout')
-    if layout=='wallet':
+    if k=='custom':
+        geo,back=s['front'],s['back']
+        box,bbox,center,offset=s['bbox'],s['rear_box'],s['center'],[0,0]
+    elif layout=='wallet':
         geo='<rect x="7" y="22" width="90" height="60" rx="7"/>'
         back='<rect x="14" y="29" width="76" height="46" rx="6"/>'
         box,bbox,center,offset=[7,22,90,60],[14,29,76,46],[52,52],[0,0]
@@ -297,6 +307,7 @@ def build(p, *, layer="all"):
     if p.get('style','flat') == 'flat':
         geo,back = flat_corners(k, geo, back)
         role,offset,percent,angle=REARS.get(rear_key(p),('独立部件' if k in PARTS else '错位叠放',offset,100,0))
+        if k=='custom':role=s['role']
         percent=p.get('back_scale',percent)
         angle=p.get('back_angle',angle)
         back,bbox=rear_transform(back,bbox,percent,angle)

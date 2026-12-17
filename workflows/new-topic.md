@@ -9,7 +9,7 @@ python3 scripts/make.py --list
 python3 scripts/gallery.py study-blue test-assurance --out ../glass-job/samples
 ```
 
-没有同名配方时，先看 samples/references.png。学位帽能表达培训，勾选动作能表达核验。对照清单里的 receipt 配方，已有纸张与对勾的组合可表达签到单。优先复用，避免画出学位帽、时钟、人物和签到单四个对象。
+没有同名配方时，先看 samples/references.png。若现有组合不准确、不易识别、同组重复、适配失败或有更直接的物件意象，先读 [新画决策与示例](custom.md)，别把库内搭配当作唯一选项。学位帽能表达培训，勾选动作能表达核验。对照清单里的 receipt 配方，已有纸张与对勾的组合可表达签到单。优先复用，避免画出学位帽、时钟、人物和签到单四个对象。
 
 ## 第 4 到 7 步　只改变一个因素
 

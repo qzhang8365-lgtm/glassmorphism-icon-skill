@@ -73,7 +73,7 @@ def measure_rear(p):
 def diagnose(m,key):
     issues=[]
     dx,dy=m['offset']
-    if len(m['regions'])>1:issues.append('后层碎片')
+    if len(m['regions'])>1:issues.append('核对分离部件' if key=='custom' and m['role']=='独立部件' else '后层碎片')
     if m['thin_span']>=16:issues.append('狭长露边')
     if m['small_pixels']<8 or m['exposure_pct']<4:issues.append('后层不清')
     if m['overlap_pct']<20:issues.append('前后脱节')
@@ -91,6 +91,16 @@ def diagnose(m,key):
 def alternatives(p):
     """Keep the same semantic role. Never exchange a lens, stand or tab for a shadow."""
     key=rear_key(p)
+    if key=='custom':
+        layout=build(p,layer='layout')
+        if layout['role']=='独立部件':return
+        x,y=layout['offset']
+        for dx,dy in dict.fromkeys(((x,0),(0,y),(x,y))):
+            for scale in (layout['back_scale'],max(55,layout['back_scale']-6)):
+                if not (dx or dy):continue
+                if (dx,dy,scale)!=(x,y,layout['back_scale']):
+                    yield dict(p,offset=[dx,dy],back_scale=scale)
+        return
     if key in PARTS and key!='gem':return
     base={k:v for k,v in p.items() if k not in ('offset','back_angle','back_scale')}
     spec=build(base,layer='layout')

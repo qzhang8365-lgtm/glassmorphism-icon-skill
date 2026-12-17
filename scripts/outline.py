@@ -19,7 +19,7 @@ def inspect_outline(svg):
     alpha=bitmap(svg,112).getchannel('A')
     base=topology(alpha,128)
     result={'complexity':boundary(alpha),'structure_112':base,'issues':[]}
-    for n in (56,28):
+    for n in (64,56,28):
         small=bitmap(svg,n).getchannel('A')
         readings=[topology(small,t) for t in (96,128,160)]
         result['structure_'+str(n)]=readings
