@@ -1,0 +1,133 @@
+[
+  {
+    "name": "wealth",
+    "label": "理财",
+    "shape": "wide",
+    "style": "flat",
+    "palette": "blue",
+    "layout": "wallet",
+    "glyph_path": "M4.555 4.469A1.5 1.5 0 0 1 6.845 2.531L12 8.627L17.155 2.531A1.5 1.5 0 0 1 19.445 4.469L13.5 11.499V20.5A1.5 1.5 0 0 1 10.5 20.5V11.499ZM6.7 9.525H17.3A1.425 1.425 0 0 1 17.3 12.375H6.7A1.425 1.425 0 0 1 6.7 9.525ZM6.7 15.125H17.3A1.425 1.425 0 0 1 17.3 17.975H6.7A1.425 1.425 0 0 1 6.7 15.125Z",
+    "glyph_box": [
+      4.2,
+      2,
+      15.6,
+      20
+    ],
+    "glyph_scale": 129,
+    "glyph_x": 0,
+    "glyph_y": 0.5,
+    "glyph_solid": true
+  },
+  {
+    "name": "investment",
+    "label": "投资",
+    "shape": "hex",
+    "style": "flat",
+    "palette": "blue",
+    "glyph_path": "M2 19L8.7 12.3L13 16.6L22 6M14.8 6H22V13.2",
+    "glyph_box": [
+      2,
+      6,
+      20,
+      13
+    ],
+    "glyph_solid": false,
+    "glyph_x": -2,
+    "glyph_y": 0.5
+  },
+  {
+    "name": "stocks",
+    "label": "股票",
+    "shape": "computer",
+    "style": "flat",
+    "palette": "blue",
+    "glyph_path": "M4.85 6.15A1.15 1.15 0 0 1 7.15 6.15V11H7.9Q9.3 11 9.3 12.4V16.6Q9.3 18 7.9 18H7.15V20.85A1.15 1.15 0 0 1 4.85 20.85V18H4.1Q2.7 18 2.7 16.6V12.4Q2.7 11 4.1 11H4.85ZM16.85 3.15A1.15 1.15 0 0 1 19.15 3.15V5H19.9Q21.3 5 21.3 6.4V12.6Q21.3 14 19.9 14H19.15V17.85A1.15 1.15 0 0 1 16.85 17.85V14H16.1Q14.7 14 14.7 12.6V6.4Q14.7 5 16.1 5H16.85Z",
+    "glyph_box": [
+      2.7,
+      2.0,
+      18.6,
+      20.0
+    ],
+    "glyph_solid": true,
+    "glyph_scale": 121
+  },
+  {
+    "name": "funds",
+    "label": "基金",
+    "shape": "assetDiamond",
+    "style": "flat",
+    "palette": "blue",
+    "layout": "layers",
+    "glyph": "line"
+  },
+  {
+    "name": "events",
+    "label": "热门活动",
+    "shape": "tag",
+    "style": "flat",
+    "palette": "blue",
+    "glyph_path": "M12 2C17 5.4 20.4 10.3 20.4 14C20.4 18.7 16.9 22 12 22C7.2 22 3.6 18.5 3.6 14C3.6 11.1 5 8.7 6.5 7.6Q7.5 10.8 9.8 11.8Q12.8 8.1 12 2Z",
+    "glyph_box": [
+      3.6,
+      2.0,
+      16.8,
+      20.0
+    ],
+    "glyph_solid": true,
+    "glyph_scale": 91,
+    "glyph_y": -1.5
+  },
+  {
+    "name": "accounts",
+    "label": "账户总览",
+    "shape": "assetUser",
+    "style": "flat",
+    "palette": "blue",
+    "glyph_path": "M2 22V13M12 22V5M22 22V11",
+    "glyph_box": [
+      2,
+      5,
+      20,
+      17
+    ],
+    "glyph_scale": 78,
+    "glyph_x": 0,
+    "glyph_y": -0.5,
+    "glyph_solid": false
+  },
+  {
+    "name": "points",
+    "label": "积分",
+    "shape": "circle",
+    "style": "flat",
+    "palette": "blue",
+    "glyph": "starFive",
+    "glyph_scale": 90
+  },
+  {
+    "name": "travel",
+    "label": "出行",
+    "shape": "assetLocation",
+    "style": "flat",
+    "palette": "blue",
+    "glyph_path": "M5.3340 12.6002A2.1 2.1 0 0 1 5.0624 8.6797L18.8603 2.3557A2.1 2.1 0 0 1 21.6443 5.1397L15.3203 18.9376A2.1 2.1 0 0 1 11.3998 18.6660L10.3249 15.0831A2.1 2.1 0 0 0 8.9169 13.6751Z",
+    "glyph_box": [
+      3.83,
+      2.16,
+      18.01,
+      18.01
+    ],
+    "glyph_scale": 86,
+    "glyph_x": -1,
+    "glyph_y": 1,
+    "glyph_solid": true
+  },
+  {
+    "name": "research-report",
+    "label": "研究报告",
+    "shape": "file",
+    "style": "flat",
+    "palette": "blue",
+    "glyph": "list"
+  }
+]

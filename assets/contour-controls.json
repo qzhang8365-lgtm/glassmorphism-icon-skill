@@ -1,0 +1,54 @@
+[
+  {
+    "name": "original",
+    "shape": "circle",
+    "palette": "blue",
+    "style": "flat",
+    "glyph_path": "M2.835 18A10 10 0 1 1 21.165 18M10.75 17L15.5 12",
+    "glyph_box": [
+      2,
+      4,
+      20,
+      14
+    ],
+    "glyph_scale": 101,
+    "glyph_solid": false,
+    "glyph_y": 0,
+    "label": "原稿 · 圆心偏低"
+  },
+  {
+    "name": "concentric",
+    "shape": "circle",
+    "palette": "blue",
+    "style": "flat",
+    "glyph_path": "M2.835 18A10 10 0 1 1 21.165 18M10.75 17L15.5 12",
+    "glyph_box": [
+      2,
+      4,
+      20,
+      14
+    ],
+    "glyph_scale": 101,
+    "glyph_solid": false,
+    "glyph_y": -6.1828,
+    "label": "同心 · 重心偏高",
+    "glyph_x": 0.2
+  },
+  {
+    "name": "efficiency",
+    "shape": "wide",
+    "palette": "blue",
+    "style": "flat",
+    "glyph_path": "M2.835 18A10 10 0 1 1 21.165 18M10.75 17L15.25 12.25",
+    "glyph_box": [
+      2,
+      4,
+      20,
+      14
+    ],
+    "glyph_scale": 100,
+    "glyph_solid": false,
+    "glyph_y": 0,
+    "label": "选用 · 横向矩形"
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "name": "wealth",
+    "label": "理财",
+    "shape": "wide",
+    "style": "flat",
+    "palette": "blue",
+    "glyph_path": "M4 2L12 11L20 2M12 11V22M5 14.5H19",
+    "glyph_box": [
+      4,
+      2,
+      16,
+      20
+    ],
+    "glyph_solid": false,
+    "layout": "wallet",
+    "glyph_scale": 110,
+    "glyph_y": 1
+  },
+  {
+    "name": "funds",
+    "label": "基金",
+    "shape": "assetDiamond",
+    "style": "flat",
+    "palette": "blue",
+    "glyph_path": "M10 3V14H21A9 9 0 1 1 10 3ZM14.7 2.3A7 7 0 0 1 21.7 9.3H14.7Z",
+    "glyph_box": [
+      3.29,
+      2.3,
+      18.41,
+      18.41
+    ],
+    "glyph_solid": true,
+    "glyph_scale": 86,
+    "glyph_x": 0.5,
+    "glyph_y": -0.5
+  },
+  {
+    "name": "accounts",
+    "label": "账户总览",
+    "shape": "assetUser",
+    "style": "flat",
+    "palette": "blue",
+    "glyph": "bars",
+    "glyph_x": 0.5,
+    "glyph_y": 0.5
+  },
+  {
+    "name": "travel",
+    "label": "出行",
+    "shape": "assetLocation",
+    "style": "flat",
+    "palette": "blue",
+    "glyph_path": "M2.8 10.7L20.1 2.6Q22.2 1.7 21.3 3.9L13.2 21.2Q12.4 22.7 11.7 21L9.7 14.3L3 12.3Q1.3 11.6 2.8 10.7Z",
+    "glyph_box": [
+      2.09,
+      2.33,
+      19.48,
+      19.58
+    ],
+    "glyph_solid": true,
+    "glyph_scale": 92,
+    "glyph_x": -1,
+    "glyph_y": 1
+  }
+]

@@ -1,0 +1,4 @@
+[
+  {"name":"training-cap","label":"培训签到","shape":"studyCap","glyph":"check","style":"flat"},
+  {"name":"training-sheet","label":"培训签到","shape":"file","glyph":"check","style":"flat"}
+]

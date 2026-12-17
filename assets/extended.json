@@ -1,0 +1,140 @@
+[
+  {
+    "name": "stock-oracle",
+    "label": "诊股水晶球",
+    "shape": "ball",
+    "style": "flat",
+    "palette": "blue",
+    "glyph_path": "M4.85 6.15A1.15 1.15 0 0 1 7.15 6.15V11H7.9Q9.3 11 9.3 12.4V16.6Q9.3 18 7.9 18H7.15V20.85A1.15 1.15 0 0 1 4.85 20.85V18H4.1Q2.7 18 2.7 16.6V12.4Q2.7 11 4.1 11H4.85ZM16.85 3.15A1.15 1.15 0 0 1 19.15 3.15V5H19.9Q21.3 5 21.3 6.4V12.6Q21.3 14 19.9 14H19.15V17.85A1.15 1.15 0 0 1 16.85 17.85V14H16.1Q14.7 14 14.7 12.6V6.4Q14.7 5 16.1 5H16.85Z",
+    "glyph_box": [
+      2.7,
+      2.0,
+      18.6,
+      20.0
+    ],
+    "glyph_solid": true,
+    "glyph_scale": 103
+  },
+  {
+    "name": "meeting-room",
+    "shape": "roomdoor",
+    "glyph": "line",
+    "glyph_x": 14,
+    "glyph_y": 6,
+    "glyph_scale": 66,
+    "label": "会议室管理平台",
+    "style": "flat",
+    "palette": "blue"
+  },
+  {
+    "name": "dynamic-code",
+    "shape": "lock",
+    "palette": "blue",
+    "style": "flat",
+    "glyph_path": "M12 2V22M3.34 7L20.66 17M3.34 17L20.66 7",
+    "glyph_box": [
+      3.34,
+      2,
+      17.32,
+      20
+    ],
+    "glyph_scale": 97,
+    "glyph_solid": false,
+    "label": "动态口令"
+  },
+  {
+    "name": "desk-management",
+    "shape": "officeChair",
+    "palette": "blue",
+    "style": "flat",
+    "glyph": "line",
+    "label": "工位管理"
+  },
+  {
+    "name": "remote-access",
+    "shape": "computer",
+    "palette": "blue",
+    "style": "flat",
+    "glyph": "figmaExchange",
+    "glyph_scale": 114,
+    "label": "远程接入"
+  },
+  {
+    "name": "chat-archive",
+    "shape": "chatFolder",
+    "palette": "blue",
+    "style": "flat",
+    "glyph": "dots",
+    "label": "会话存档"
+  },
+  {
+    "name": "test-assurance",
+    "shape": "shield",
+    "palette": "blue",
+    "style": "flat",
+    "glyph": "figmaChecklist",
+    "label": "测试保障"
+  },
+  {
+    "name": "margin-connect",
+    "shape": "bubble",
+    "palette": "blue",
+    "style": "flat",
+    "glyph_path": "M4.85 6.15A1.15 1.15 0 0 1 7.15 6.15V11H7.9Q9.3 11 9.3 12.4V16.6Q9.3 18 7.9 18H7.15V20.85A1.15 1.15 0 0 1 4.85 20.85V18H4.1Q2.7 18 2.7 16.6V12.4Q2.7 11 4.1 11H4.85ZM16.85 3.15A1.15 1.15 0 0 1 19.15 3.15V5H19.9Q21.3 5 21.3 6.4V12.6Q21.3 14 19.9 14H19.15V17.85A1.15 1.15 0 0 1 16.85 17.85V14H16.1Q14.7 14 14.7 12.6V6.4Q14.7 5 16.1 5H16.85Z",
+    "glyph_box": [
+      2.7,
+      2.0,
+      18.6,
+      20.0
+    ],
+    "glyph_solid": true,
+    "glyph_scale": 115,
+    "glyph_y": 1.5,
+    "label": "两融全接触"
+  },
+  {
+    "name": "union-home",
+    "shape": "assetHome",
+    "palette": "blue",
+    "style": "flat",
+    "glyph_path": "M12 6.05C8.4 1.55 2 3.8 2 9.27C2 13.7 7.4 18.16 10.85 20.22Q12 20.92 13.15 20.22C16.6 18.16 22 13.7 22 9.27C22 3.8 15.6 1.55 12 6.05Z",
+    "glyph_box": [
+      2,
+      3.8,
+      20,
+      16.77
+    ],
+    "glyph_scale": 85,
+    "glyph_solid": true,
+    "glyph_y": 1,
+    "label": "工会园地"
+  },
+  {
+    "name": "account",
+    "label": "账户",
+    "shape": "accountCover",
+    "glyph": "line",
+    "style": "flat"
+  },
+  {
+    "name": "assetCustody",
+    "label": "资产托管",
+    "shape": "custodyBox",
+    "glyph": "line",
+    "style": "flat"
+  },
+  {
+    "name": "platformApplication",
+    "label": "平台应用",
+    "shape": "applicationPocket",
+    "glyph": "line",
+    "style": "flat"
+  },
+  {
+    "name": "study-blue",
+    "label": "学习",
+    "shape": "studyCap",
+    "glyph": "line",
+    "style": "flat"
+  }
+]

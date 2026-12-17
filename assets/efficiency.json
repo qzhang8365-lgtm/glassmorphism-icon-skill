@@ -1,0 +1,17 @@
+{
+  "name": "efficiency",
+  "shape": "wide",
+  "palette": "blue",
+  "style": "flat",
+  "glyph_path": "M2.835 18A10 10 0 1 1 21.165 18M10.75 17L15.25 12.25",
+  "glyph_box": [
+    2,
+    4,
+    20,
+    14
+  ],
+  "glyph_scale": 100,
+  "glyph_solid": false,
+  "glyph_y": 0,
+  "label": "效能管理"
+}

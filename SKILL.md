@@ -1,31 +1,82 @@
 ---
 name: glass-icon
-description: 生成磨砂玻璃风格图标（三层：彩色偏移后层 + 毛玻璃板 + 白色线性图案），渲染后看图迭代调参，导出 SVG/PNG。用户要求做磨砂玻璃/毛玻璃图标、成套图标、调整图标图案位置大小或换配色时使用。
+description: 为产品入口、功能模块或状态制作扁平磨砂玻璃图标，支持电脑屏幕显示完整英文名称和缩写，按固定配方批量生成同款、换色和校正图案，在工作区验收深浅底校样，交付 SVG、透明 PNG、参数与离线图标总览。适用于毛玻璃图标和已有 glass-icon 参数的修改。
 ---
 
-# 磨砂玻璃 Icon
+# 扁平毛玻璃图标 · v1.0.0
 
-> v0.2：references 已补齐（decide/layers/glyph-spec/palettes/visual-check/export），scripts/render.py 生成、scripts/audit.py 审计。
+**先查配方，再按任务分流。所有路径都要回到第 8 步看图，第 10 步交付。** 只读命中分支所需的规则。用户明确指定的造型、文字、颜色和格式优先。默认 flat，每枚 SVG 和 64、128、512 px 透明 PNG。每批另附一份 params.json 和一个仅看图的 review.html。
 
-## 入口决策
+在本技能目录运行命令。下文的 `../glass-job` 换成项目内本次任务的独立可写路径。交付路径单独指定，示例用 ../glass-job/final。只把 final 的内容交给用户。校样阶段用 --review-only，将报告、参数和候选放入独立的临时工作区。
 
-先定四件事再动手：用途与实际显示尺寸、单个还是成套、图案来源（内置 30 个 > 用户上传 SVG/透明 PNG > 按 glyph-spec 新画）、配色语义。成套图标先定全套基线（偏移向量 / 描边 / 缩放），后续只许图案位置个体微调。
+## 0　确认运行环境
 
-## 路由表（按任务只读一个 reference）
+新环境先运行 `python3 scripts/doctor.py`。须看见 64px 透明 PNG 渲染通过。缺库时先复用已有环境，若允许安装，用 Python 3.10+ 执行 `python3 scripts/doctor.py --install ../.glass-icon-env`，路径改到项目可写处。之后所有命令的 python3 都替换成输出的 Python 路径。无需修改系统 Python。网络受限、安装失败或只有 SVG 时看 [环境排查](workflows/environment.md)。不要因缺库直接停工，也不要声称已完成 PNG 或视觉验收。
 
-| 任务 | 读 |
+用选定解释器执行 `python3 scripts/verify.py`。它只核对 SVG 复现能力，不能代替 doctor.py 或看图验收。
+
+## 1　提取需求
+
+从主题、标题和内容中确定对象、动作、与相邻入口的区别、必留文字或符号、显示尺寸和交付格式。只有歧义会改变识别结果时才追问。批量任务逐项分类，先试差异最大的两枚。
+
+## 2　选择一条路径
+
+先运行 `python3 scripts/make.py --list`，查中文名、英文 ID 和别名。按表从上到下选第一条符合的路径。混合批次分开校样，选定后合并参数，一次导出。
+
+| 任务 | 立即执行 | 下一步 |
+|---|---|---|
+| 修改指定参数或素材 | 复制原参数，只改指定项。新上传素材按 [图案规范](rules/glyph-spec.md) 提取路径，不把文件名当 glyph | 构图改变到 3，否则到 7 |
+| 需要显示完整的英文名称或缩写 | `python3 scripts/make.py --wordmark DevOps平台 FineBI ITSM --review-only --out ../glass-job/words`。电脑、三角底座，保留大小写，整行等比。中英混合标题见 [字标](workflows/wordmark.md) | 8 |
+| 已有同款，包括 AI 云朵 | `python3 scripts/make.py 客户服务 效能管理 --review-only --out ../glass-job/review`，换成实际命中名称。保留配方色板 | 8 |
+| 未命中的新主题 | 直接按 [新主题示例](workflows/new-topic.md) 选形、写参数。中文新词不要反复传给 make.py，也不要擅自翻译成英文 | 3 |
+
+## 3　查相似图标
+
+查 [构图参考](references/gallery.md) 和 [语义例子](references/examples.md)，挑一两例。运行 `python3 scripts/gallery.py meeting-room desk-management --out ../glass-job/samples`，用实际参考 ID 替换示例。看 references.png，复制 references.json 里对应的参数，改 name 和 label。不同方案必须有不同的英文 name。
+
+## 4　决定外轮廓
+
+先遮住白色图案。优先复用已有轮廓。服务先试人物，沟通先试气泡。保留识别物件的最少结构。必要时先改局部，最后才新画。新增轮廓按 [简化规则](rules/simplify.md) 做删减对照。
+
+## 5　确定后层作用
+
+先确定后层表达部件还是叠放。钱包斜插卡片，菱形沿中轴下移，六边形露右下小面。房屋、人物和五角星避免另一侧漏线。复杂形状按 [后层规则](rules/rear.md) 在第 7 步追加 `--compare-rear`。不要移动白色标记掩盖露边。
+
+## 6　选择白色图案
+
+从 [图案库](references/glyph-library.md) 选最少笔画表达动作。客服先试胸前一条笑弧。换图案先清掉旧图案参数，保留必需的物件细节。按 [适配规则](rules/mark-fit.md) 量真实前板的可用空间。固定笔画和比例，若始终贴边或挪开后偏心就换图案。必须保留的业务符号放不下，回到 4 换前板。内外圆心冲突先看 [轮廓关系](rules/contour.md)。
+
+## 7　生成工作校样
+
+按 [图层参数](references/layers.md) 写一个 JSON 对象或数组。默认保留配方颜色，明确要求换色才使用 [预设色板](references/palettes.md)。执行 `python3 scripts/proof.py ../glass-job/params.json ../glass-job/review --review-only`。修改后用新目录复测。只要 SVG 也先临时生成校样。
+
+## 8　看图判断
+
+打开这一轮的 review.html，或读 proof.json 并查看 proof-*.png。先遮住名称看 64px 和实际尺寸，再看深浅底、放大图及同组图标。检查含义、重心、边距、笔画、内孔和对比度。先看原稿再看候选。[视觉检查说明](rules/visual-check.md) 解释指标。
+
+- **需返工**　进入 9。**需复核**　逐条看图确认，未解决进入 9。**待看图**　仍要实际看图。确认可用才进入 10。
+- 缺依赖时先尝试补齐。无法看图时明示未验收，仅交草稿。只能输出 SVG 时，内置配方可加 `--svg-only`，自定义单个对象可用 render.py。不要宣称通过验收。
+
+## 9　按问题返工
+
+| 现象 | 回到哪一步 |
 |---|---|
-| 做单个图标 | references/decide.md + references/layers.md |
-| 成套图标 | references/palettes.md + references/glyph-spec.md |
-| 画/补/审白色图案 | references/glyph-spec.md（必读，不省略） |
-| 调位置/大小/重心 | references/visual-check.md（每次生成后必读） |
-| 只换色 | references/palettes.md |
-| 导出交付 | references/export.md |
+| 认错对象、动作或与其他入口混淆 | 1 重新提炼区别，再选轮廓 |
+| 轮廓过繁、内外形状冲突 | 4 简化或换前板 |
+| 后层露线、碎片、方向不对 | 5 调整前后层关系 |
+| 建议另选图案、图案反复贴边、笔画粘连 | 6 换同义图案或简化。必留符号则回 4 |
+| 只有重心偏，存在合适位置 | 6 先平移。结构稳定且面积和跨度失衡时才等比调整 |
+| 浅底对比弱、字标小 | 8 看实图，保留全名，必要时配标题或增大展示尺寸，不自动加深颜色 |
 
-## 铁律
+返工后重走 7、8。最多四轮，仍未解决时展示候选和具体取舍。宿主能看图时自行复核，无需普通用户逐张验收。
 
-- 画布 112×112；描边定死 6.4px（渲染值），白色圆端点圆连接；新图案 24×24 网格。
-- 图案修正量相对形状视觉中心报（glyphX/glyphY），不相对画布中心。
-- 生成后必须渲染看图：112 原尺寸 + 3× 放大 + 浅/深底并排。结论落成参数修正（如 `glyphX +2.0, glyphY -1.5, 原因：…`），不许只写感觉。
-- 修正循环最多 4 轮；单轮 |ΔglyphX/Y| ≤ 4px、缩放变化 ≤10%；同一参数反向修正两次取中间值锁定。
-- 没定的数值不要编：停下来列清单问用户。
+## 10　只交选定稿
+
+按 [选稿与交付](workflows/export.md) 用选定参数重新导出。采用候选必须读取 candidates/ 中的对应 JSON。对照最终校样和清单，确认数量、名称、版本、透明度、尺寸及用户要求。**默认交付目录只含四项。**
+
+- `svg/` 每枚一份 64 × 64 SVG。
+- `png/` 分 64、128、512 三档，整批按尺寸共用子目录。
+- `params.json` 每批一份，记录所有选定稿的可复用参数。
+- `review.html` 每批一份，离线展示全部选定图标和名称。禁止用工作区含检测数据的同名页面替换它。
+
+只有用户要求压缩包时才用 `--zip`，此时只交 icons.zip。禁止在交付目录再解压、复制到 icons/ 或附带 proof 文件、检测报告和候选。不得把工作目录、未选方案或安装包混入图标成品。简述关键调整与剩余风险。

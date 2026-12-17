@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""图案审计：按 references/glyph-spec.md 的数值拦截线检查一个新画/上传图案。
+"""图案审计：按 rules/glyph-spec.md 的数值拦截线检查一个新画/上传图案。
 
 用法: audit.py glyph.json
 glyph.json: {"name":"trend","grid":24,
@@ -9,48 +9,61 @@ glyph.json: {"name":"trend","grid":24,
 """
 import json, re, sys
 
-CMD = re.compile(r'([MLHVCQAZ])\s*([^MLHVCQAZ]*)', re.I)
-NUM = re.compile(r'-?\d*\.?\d+')
+TOKEN = re.compile(r'[MLHVCQAZ]|[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?')
+COUNT = dict(M=2,L=2,H=1,V=1,C=6,Q=4,A=7,Z=0)
 
 def parse(d):
-    """返回 (点列表, 线段数, 转折数, 是否含曲线, 子路径数)。曲线用控制点近似包围盒。"""
-    pts, segs, turns, curve, subs, cur, prev_dir = [], 0, 0, False, 0, (0, 0), None
-    for cmd, args in CMD.findall(d):
-        nums = [float(n) for n in NUM.findall(args)]
-        c = cmd.upper()
-        if c == 'M':
-            subs += 1
-            for i in range(0, len(nums), 2):
-                cur = (nums[i], nums[i + 1]); pts.append(cur)
-                if i > 0: segs += 1
-        elif c == 'L':
-            for i in range(0, len(nums), 2):
-                nxt = (nums[i], nums[i + 1])
-                direction = (round(nxt[0] - cur[0], 6), round(nxt[1] - cur[1], 6))
-                if prev_dir and direction != prev_dir: turns += 1
-                prev_dir, cur = direction, nxt; pts.append(cur); segs += 1
-        elif c in 'HV':
-            for n in nums:
-                cur = (n, cur[1]) if c == 'H' else (cur[0], n)
-                pts.append(cur); segs += 1
-        elif c in 'CQ':
-            curve = True
-            step = 6 if c == 'C' else 4
-            for i in range(0, len(nums) - step + 1, step):
-                for j in range(0, step, 2):
-                    pts.append((nums[i + j], nums[i + j + 1]))
-                cur = pts[-1]; segs += 1
-        elif c == 'A':
-            curve = True
-            for i in range(0, len(nums) - 6, 7):
-                cur = (nums[i + 5], nums[i + 6]); pts.append(cur); segs += 1
-        elif c == 'Z':
-            segs += 1
-    return pts, segs, turns, curve, subs
+    """Absolute commands only. Never join disjoint subpaths or curve controls as lines."""
+    if TOKEN.sub('',d).strip(' ,\t\r\n'):
+        raise ValueError('请先把路径转换成绝对命令 M L H V C Q A Z')
+    tokens=TOKEN.findall(d)
+    if not tokens or tokens[0]!='M':
+        raise ValueError('路径须以 M 开始')
+    points, lines = [], []
+    i = segments = turns = moves = 0
+    cmd = prev = None
+    curved = False
+    while i<len(tokens):
+        if tokens[i] in COUNT:
+            cmd=tokens[i]
+            i+=1
+        if cmd is None: raise ValueError('缺少命令')
+        count=COUNT[cmd]
+        args=list(map(float,tokens[i:i+count]))
+        if len(args)!=count: raise ValueError('坐标数量不完整')
+        i+=count
+        if cmd=='M':
+            origin=cur=tuple(args)
+            points.append(cur)
+            moves+=1
+            prev=None
+            cmd='L'
+            continue
+        if cmd in 'CQA':
+            # Arc extrema and Bezier extrema require checking the rendered mask.
+            curved=True
+            prev=None
+            cur=tuple(args[-2:])
+        else:
+            if cmd=='H': end=(args[0],cur[1])
+            elif cmd=='V': end=(cur[0],args[0])
+            elif cmd=='Z': end=origin; cmd=None
+            else: end=tuple(args)
+            dx,dy=end[0]-cur[0],end[1]-cur[1]
+            if dx or dy:
+                lines.append((cur,end))
+                if prev and (abs(prev[0]*dy-prev[1]*dx)>1e-7 or prev[0]*dx+prev[1]*dy<0): turns+=1
+                prev=(dx,dy)
+            cur=end
+        points.append(cur)
+        segments+=1
+    if not lines and not curved: raise ValueError('没有有效线段')
+    return points,segments,turns,curved,moves,lines
 
 def audit(g):
     grid = g.get("grid", 24)
-    live = (2, grid - 2) if grid == 24 else (0, grid)
+    if grid!=24: return [("FAIL","先归一化到 24 网格")]
+    live = (2, grid - 2)
     strokes, fills = g.get("strokes", []), g.get("fills", [])
     results = []
     def add(level, msg): results.append((level, msg))
@@ -58,16 +71,22 @@ def audit(g):
     n = len(strokes) + len(fills)
     if n == 0: add("FAIL", "没有图案元素")
     elif n <= 3: add("PASS", f"语义笔画 {n} ≤3")
-    elif n <= 5: add("FLAG", f"语义笔画 {n} 在 3–5：须说明理由并过 28px 辨识")
+    elif n <= 5: add("FLAG", f"语义笔画 {n} 在 4–5：须说明理由并过 28px 辨识")
     else: add("FAIL", f"语义笔画 {n} >5 硬上限")
 
-    all_pts = []
+    all_pts, straight = [], []
     for kind, items in (("描边", strokes), ("实心", fills)):
         for it in items:
-            pts, segs, turns, curve, subs = parse(it["d"])
+            try:
+                pts, segs, turns, curve, subs, lines = parse(it["d"])
+            except (KeyError,TypeError,ValueError) as error:
+                add("FAIL",f"路径不能审计：{error}")
+                continue
+            if kind=="描边": straight.extend(lines)
             all_pts += pts
             if subs > 1: add("FLAG", f"{kind}元素含 {subs} 个子路径，确认语义笔画计数无误")
             if curve:
+                add("FLAG","曲线仅核对端点，请看渲染图确认曲线极值与边距")
                 if segs > 5: add("FLAG", f"曲线元素 {segs} 段：曲线以单条连续为主，从严检查")
             elif segs > 9:
                 add("FAIL", f"折线 {segs} 段 >9 上限")
@@ -79,14 +98,12 @@ def audit(g):
         if min(xs) < live[0] or max(xs) > live[1] or min(ys) < live[0] or max(ys) > live[1]:
             add("FAIL", f"包围盒 x[{min(xs)},{max(xs)}] y[{min(ys)},{max(ys)}] 越出活区 [{live[0]},{live[1]}]（含描边另留半线宽）")
         else:
-            add("PASS", f"包围盒在活区内 x[{min(xs)},{max(xs)}] y[{min(ys)},{max(ys)}]")
+            add("PASS", f"路径端点在活区内 x[{min(xs)},{max(xs)}] y[{min(ys)},{max(ys)}]")
 
     # 平行线间距：只查同层并列线（长度相近、投影重叠过半），框线与框内短线不算
     for axis, label in ((1, "水平线"), (0, "垂直线")):
         segs = []
-        for it in strokes:
-            pts, *_ = parse(it["d"])
-            for a, b in zip(pts, pts[1:]):
+        for a, b in straight:
                 if a[axis] == b[axis] and a[1 - axis] != b[1 - axis]:
                     lo, hi = sorted((a[1 - axis], b[1 - axis]))
                     segs.append((a[axis], lo, hi))
@@ -105,12 +122,12 @@ def audit(g):
             add("PASS", f"{label}中心距最小 {min(gaps)} ≥8.4")
 
     if fills:
-        add("FLAG", "含实心元素：量白色像素覆盖率，与现有实心图案最大值比对，超标给人看")
-    add("FLAG", "数值审计不替代视觉关：实际尺寸 + 28px + 浅/深底并排看（visual-check.md）")
+        add("FLAG", "含实心元素，请看 proof.json 的覆盖率并与同套图标对照")
+    add("INFO", "数值审计不替代视觉关：实际尺寸 + 28px + 浅/深底并排看（visual-check.md）")
     return results
 
 if __name__ == "__main__":
-    g = json.load(open(sys.argv[1]))
+    g = json.load(open(sys.argv[1], encoding="utf-8"))
     results = audit(g)
     print(f"== {g.get('name', 'glyph')} ==")
     for level, msg in results:

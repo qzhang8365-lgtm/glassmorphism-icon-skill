@@ -1,13 +1,14 @@
 # 内置图案库
 
-共 30 个，数据在 `assets/glyphs.json`（24 网格、活区 2–22、已归一化居中）。stroke 型套描边系统（白、圆端点、6.4px@112）；solid 型保留形状转白。dots 圆点半径已按点直径=1.5×描边放大。
+原始 30 种见 assets/glyphs.json。flat 和 frost 中 dots 使用三个独立的白色实心圆，直径 9.6px，bars 加宽了柱间距。另有 dot 单点用于定位。classic 仍使用原始 30 种及原有笔画。
 
+- `dot` 定位单点（flat 和 frost）
 - `line` 减号（stroke）
 - `check` 对勾（stroke）
 - `trend` 走势（stroke）
 - `bars` 柱形（stroke）
 - `plus` 加号（stroke）
-- `dots` 圆点（stroke）
+- `dots` 三点（flat 和 frost 实心 / classic 带描边）
 - `arrow` 向右箭头（stroke）
 - `arrowLeft` 向左箭头（stroke）
 - `arrowUp` 向上箭头（stroke）
@@ -18,7 +19,7 @@
 - `pie` 饼图（stroke）
 - `starFive` 圆角五角星（solid）
 - `starFour` 四角星（solid）
-- `ai` AI（stroke）
+- `ai` AI（自适应字标，云朵保留原大号，其他用小号）
 - `play` 播放（solid）
 - `question` 问号（stroke）
 - `lightning` 闪电（solid）

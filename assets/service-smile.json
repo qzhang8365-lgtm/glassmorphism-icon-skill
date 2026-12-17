@@ -1,0 +1,16 @@
+{
+  "name": "service-smile",
+  "label": "客户服务",
+  "style": "flat",
+  "shape": "assetUser",
+  "palette": "blue",
+  "glyph_path": "M3 8A10.6 10.6 0 0 0 21 8",
+  "glyph_box": [
+    3,
+    8,
+    18,
+    5
+  ],
+  "glyph_scale": 100,
+  "glyph_y": 1
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 112 112"><defs>
+<linearGradient id="i3d61853f1d-glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#DFEEFF"/><stop offset="1" stop-color="#7ACDF5"/></linearGradient>
+<linearGradient id="i3d61853f1d-shine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="white" stop-opacity=".2"/><stop offset=".55" stop-color="white" stop-opacity="0"/></linearGradient>
+<clipPath id="i3d61853f1d-clip"><path d="M18 10H86Q94 10 94 18V66Q94 71 89 74L57 93Q52 96 47 93L15 74Q10 71 10 66V18Q10 10 18 10Z"/></clipPath>
+<mask id="i3d61853f1d-mask" maskUnits="userSpaceOnUse" x="-50" y="-50" width="212" height="212" style="mask-type:luminance"><rect x="-50" y="-50" width="212" height="212" fill="white"/><g fill="black"><path d="M18 10H86Q94 10 94 18V66Q94 71 89 74L57 93Q52 96 47 93L15 74Q10 71 10 66V18Q10 10 18 10Z"/></g></mask>
+<filter id="i3d61853f1d-blur" filterUnits="userSpaceOnUse" x="-50" y="-50" width="212" height="212" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="11"/></filter></defs>
+<g transform="translate(56 56) scale(0.98) translate(-56.5 -47.5)"><g mask="url(#i3d61853f1d-mask)"><g transform="translate(9 -9)" fill="#2674EF"><path d="M18 10H86Q94 10 94 18V66Q94 71 89 74L57 93Q52 96 47 93L15 74Q10 71 10 66V18Q10 10 18 10Z"/></g></g>
+<g clip-path="url(#i3d61853f1d-clip)"><g filter="url(#i3d61853f1d-blur)"><g transform="translate(9 -9)" fill="#2674EF"><path d="M18 10H86Q94 10 94 18V66Q94 71 89 74L57 93Q52 96 47 93L15 74Q10 71 10 66V18Q10 10 18 10Z"/></g></g>
+<rect width="112" height="112" fill="url(#i3d61853f1d-glass)" opacity=".78"/><rect width="112" height="112" fill="url(#i3d61853f1d-shine)"/></g>
+<g fill="none" stroke="white" stroke-width="1.02041" stroke-opacity=".35" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10H86Q94 10 94 18V66Q94 71 89 74L57 93Q52 96 47 93L15 74Q10 71 10 66V18Q10 10 18 10Z"/></g></g><g transform="translate(51.296 55.412) scale(1.574370)" fill="none" stroke="white" stroke-width="3.52941" stroke-linecap="round" stroke-linejoin="round"><path d="M-10 8L-3.6 -8L2.8 8M-7.65 2.7H.45M10 -8V8"/></g></svg>
